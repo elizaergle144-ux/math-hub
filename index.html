@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Math Hub</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial;
+      background: radial-gradient(circle at top, #0b0f1a, #000);
+      color: white;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    /* 🌌 flying π background */
+    .pi {
+      position: absolute;
+      font-size: 20px;
+      opacity: 0.2;
+      animation: fly 10s linear infinite;
+    }
+
+    @keyframes fly {
+      from { transform: translateY(100vh) rotate(0deg); }
+      to { transform: translateY(-100px) rotate(360deg); }
+    }
+
+    .box {
+      width: 400px;
+      margin: 60px auto;
+      padding: 20px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 15px;
+      backdrop-filter: blur(10px);
+    }
+
+    select, input {
+      width: 80%;
+      padding: 10px;
+      margin: 5px;
+      border-radius: 10px;
+      border: none;
+      text-align: center;
+    }
+
+    button {
+      padding: 10px;
+      border-radius: 10px;
+      border: none;
+      background: #00e5ff;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .q {
+      font-size: 30px;
+      margin: 15px;
+    }
+
+    .motivation {
+      font-size: 14px;
+      opacity: 0.8;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- 🌌 π animation -->
+<script>
+for(let i=0;i<25;i++){
+  let p = document.createElement("div");
+  p.className = "pi";
+  p.innerText = "π";
+  p.style.left = Math.random()*100 + "%";
+  p.style.animationDuration = (5+Math.random()*10)+"s";
+  document.body.appendChild(p);
+}
+</script>
+
+<div class="box">
+
+  <h2>📚 Math Hub</h2>
+
+  <p class="motivation">
+    Matemātika nav talants — tā ir prakse.<br>
+    10 min dienā = reāls progress.
+  </p>
+
+  <select id="level">
+    <option value="4">4. klase</option>
+    <option value="5">5. klase</option>
+    <option value="6">6. klase</option>
+    <option value="7">7. klase</option>
+    <option value="8">8. klase</option>
+    <option value="9">9. klase</option>
+  </select>
+
+  <div class="q" id="q">Start</div>
+
+  <input id="ans" type="number">
+
+  <br>
+  <button onclick="start()">Start</button>
+  <button onclick="check()">Atbildēt</button>
+
+  <p id="msg"></p>
+
+</div>
+
+<script>
+
+let a,b,op,correct;
+let level = 4;
+
+function range(){
+  if(level <= 5) return 20;
+  if(level <= 7) return 100;
+  return 1000;
+}
+
+function newQ(){
+
+  let r = range();
+
+  a = Math.floor(Math.random()*r);
+  b = Math.floor(Math.random()*r);
+
+  let ops = ["+","-","*","/"];
+  op = ops[Math.floor(Math.random()*4)];
+
+  if(op==="+") correct = a+b;
+  if(op==="-") correct = a-b;
+  if(op==="*") correct = a*b;
+  if(op==="/") correct = Math.floor(a/(b||1));
+
+  document.getElementById("q").innerText = `${a} ${op} ${b}`;
+}
+
+function start(){
+  level = Number(document.getElementById("level").value);
+  newQ();
+}
+
+function check(){
+
+  let u = Number(document.getElementById("ans").value);
+
+  if(u === correct){
+    document.getElementById("msg").innerText = "✔ Pareizi!";
+  } else {
+    document.getElementById("msg").innerText = "❌ Pamēģini vēlreiz!";
+  }
+
+  document.getElementById("ans").value = "";
+
+  setTimeout(newQ, 500); // auto next
+}
+
+</script>
+
+</body>
+</html>
